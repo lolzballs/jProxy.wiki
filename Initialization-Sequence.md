@@ -12,6 +12,14 @@ After the initalization sequence, the client and server are free to start Data T
 The handshake stage is a crucial part of the jProxy protocol.
 This lets the server know what version the client is connecting with and further details.
 
+| Direction | Size (bytes)  | Description  |
+| ----------|:--------------| ------|
+| C -> S    | 6      | The string "jProxy" encoded with UTF-8 |
+| C -> S    | 1      | The major version of jProxy |
+| C -> S    | 1      | The minor version of jProxy |
+| S -> C    | 6      | The string "jProxy" encoded with UTF-8 |
+| S -> C    | 1      | A status code: 0 = _No Error_, 1 _Unsupported Version_ 
+
 ## Login
 The login stage authenticates the user, to prevent malicious connections.
 This step is required to allow only authorized people from accessing the server.
