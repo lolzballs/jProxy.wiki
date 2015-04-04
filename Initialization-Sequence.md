@@ -33,9 +33,6 @@ This step is required to allow only authorized people from accessing the server.
 | S -> C    | 64     | The stored salt (**storeSalt**) for the user |
 | S -> C    | 64     | The randomly generated salt (**salt**) |
 | C -> S    | 64     | sha256(sha256(**storeSalt** + password) + **salt**)
-| S -> C    | 64     | The stored salt (**storeSalt**) for the user |
-| S -> C    | 64     | The randomly generated salt (**salt**) |
-| C -> S    | 64     | sha256(sha256(**storeSalt** + password) + **salt**) |
 | S -> C    | 1      | Return code: 0 = _No Error_, 1 = _Invalid U/P combo_
 
 If _No Error_ proceed to _**Encryption Exchange**_ stage.
