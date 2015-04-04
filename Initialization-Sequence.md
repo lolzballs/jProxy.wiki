@@ -4,9 +4,9 @@ The initialization sequence is a series of steps which authenticates and sets up
 between the client and the server.
 
 The stages of the initialization sequence are:
-* [Handshake](#Handshake)
-* [Login](#Login)
-* [Encryption exchange](#Encryption Exchange)
+* [Handshake](#handshake)
+* [Login](#login)
+* [Encryption exchange](#encryption-exchange)
 
 After the initalization sequence, the client and server are free to start Data Tunnelling.
 
