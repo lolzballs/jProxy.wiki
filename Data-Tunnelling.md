@@ -26,3 +26,10 @@ The server, upon receiving this request, will attempt to connect. After success 
 | S -> C    | 1    | (Magic value) 0x41 |
 | S -> C    | 1    | The connection status code (1=_OK_, -1=_Connection Refused, -2=_Timed Out, -3=_Unreachable_, -4=_Other_) |
 | S -> C    | 2    | The client ID to be used for this connection |
+
+If the connection is broken, the server will send a connection death packet to the client:
+
+| Direction | Size (bytes)  | Description  |
+| --------- |:--------------| ------------ |
+| S -> C    | 1    | (Magic value) 0x42 |
+| S -> C    | 2    | The client ID for this connection |
