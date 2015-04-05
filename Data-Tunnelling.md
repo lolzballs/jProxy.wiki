@@ -12,7 +12,7 @@ This entire section is encrypted, and as such there is an overhead for every pac
 
 To initiate a TCP connection, the client must:
 | Direction | Size (bytes)  | Description  |
-| --------- |:------------- | ------------|
+| --------- |:--------------| ------------ |
 | C -> S    | 1    | (Magic value) 0x41 |
 | C -> S    | 4    | The IP Address to connect to |
 | C -> S    | 2    | The port to connect to       |
