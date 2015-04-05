@@ -1,0 +1,1 @@
+Data Tunnelling is the main portion of the jProxy protocol. Data Tunnelling is where all the TCP, UDP and ICMP packets get sent and forwarded.
