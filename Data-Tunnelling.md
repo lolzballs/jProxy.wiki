@@ -11,6 +11,7 @@ This entire section is encrypted, and as such there is an overhead for every pac
 ## TCP
 
 To initiate a TCP connection, the client must:
+
 | Direction | Size (bytes)  | Description  |
 | --------- |:--------------| ------------ |
 | C -> S    | 1    | (Magic value) 0x41 |
@@ -19,6 +20,7 @@ To initiate a TCP connection, the client must:
 | C -> S    | 2    | The client ID to be used for this connection |
 
 The server, upon receiving this request, will attempt to connect. After success or failure, the server will send a TCP connection response to the client:
+
 | Direction | Size (bytes)  | Description  |
 | --------- |:--------------| ------------ |
 | S -> C    | 1    | (Magic value) 0x41 |
