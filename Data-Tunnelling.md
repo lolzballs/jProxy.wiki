@@ -8,3 +8,19 @@ This entire section is encrypted, and as such there is an overhead for every pac
 | Bidirectional    | 1             | This indicates the payload length divided by 16 (AES requires this) |
 | Bidirectional    | **n** * 16    | The payload, encrypted with AES |
 
+## TCP
+
+To initiate a TCP connection, the client must:
+| Direction | Size (bytes)  | Description  |
+| --------- |:--------------| ------------ |
+| C -> S    | 1    | (Magic value) 0x41 |
+| C -> S    | 4    | The IP Address to connect to |
+| C -> S    | 2    | The port to connect to       |
+| C -> S    | 2    | The client ID to be used for this connection |
+
+The server, upon receiving this request, will attempt to connect. After success or failure, the server will send a TCP connection response to the client:
+| Direction | Size (bytes)  | Description  |
+| --------- |:--------------| ------------ |
+| S -> C    | 1    | (Magic value) 0x41 |
+| S -> C    | 1    | The connection status code (1=_OK_, -1=_Connection Refused, -2=_Timed Out, -3=_Unreachable_, -4=_Other_ |
+| S -> C    | 2    | The client ID to be used for this connection |
